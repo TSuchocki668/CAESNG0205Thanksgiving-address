@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+SC:wght@400;500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream:      #F7F2EA;
+    --parchment:  #EDE5D4;
+    --forest:     #2C4A35;
+    --earth:      #6B4C2A;
+    --gold:       #B8965A;
+    --ink:        #1E1E1E;
+    --muted:      #6B6050;
+    --divider:    #C4B49A;
+  }
+
+  body {
+    background: #E8E0CE;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 32px 16px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .card {
+    background: var(--cream);
+    max-width: 680px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 48px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.10);
+  }
+
+  /* Decorative top bar */
+  .top-bar {
+    height: 6px;
+    background: linear-gradient(90deg, var(--forest) 0%, var(--gold) 50%, var(--forest) 100%);
+  }
+
+  /* SVG botanical ornament top center */
+  .ornament-top {
+    display: flex;
+    justify-content: center;
+    padding: 28px 0 0;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 16px 48px 20px;
+    border-bottom: 1px solid var(--divider);
+    position: relative;
+  }
+
+  .header-eyebrow {
+    font-family: 'Cormorant SC', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--forest);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .header-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+
+  /* Column labels */
+  .column-labels {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    padding: 16px 32px 0;
+    gap: 0;
+  }
+
+  .col-label {
+    font-family: 'Cormorant SC', serif;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .col-label.right { text-align: right; }
+
+  /* Verses container */
+  .verses {
+    padding: 12px 32px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Single verse block */
+  .verse {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    column-gap: 0;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--divider);
+    animation: fadeIn 0.8s ease both;
+  }
+
+  .verse:last-child {
+    border-bottom: none;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .verse:nth-child(1) { animation-delay: 0.1s; }
+  .verse:nth-child(2) { animation-delay: 0.25s; }
+  .verse:nth-child(3) { animation-delay: 0.4s; }
+
+  /* Divider line between columns */
+  .verse-divider {
+    width: 1px;
+    background: var(--divider);
+    align-self: stretch;
+  }
+
+  .verse-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 24px;
+  }
+
+  .verse-heading {
+    font-family: 'Cormorant SC', serif;
+    font-size: 11px;
+    letter-spacing: 1.8px;
+    color: var(--earth);
+    text-transform: uppercase;
+  }
+
+  .verse-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14.5px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--ink);
+  }
+
+  /* Refrain */
+  .verse-refrain {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--forest);
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+
+  /* Central ornament between verses */
+  .verse-ornament {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 8px;
+    padding: 4px 0 0;
+    opacity: 0.5;
+  }
+
+  /* Attribution */
+  .attribution {
+    background: var(--parchment);
+    padding: 16px 32px;
+    border-top: 1px solid var(--divider);
+  }
+
+  .attribution-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  .attribution-text strong {
+    font-weight: 500;
+    color: var(--earth);
+    font-style: normal;
+  }
+
+  /* Bottom bar */
+  .bottom-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--forest) 0%, var(--gold) 50%, var(--forest) 100%);
+  }
+
+  /* Placeholder notice */
+  .placeholder-notice {
+    background: #FFF8E8;
+    border: 1px dashed var(--gold);
+    border-radius: 4px;
+    padding: 10px 16px;
+    margin: 0 32px 16px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-style: italic;
+    color: var(--earth);
+    text-align: center;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="top-bar"></div>
+
+  <!-- Botanical SVG ornament -->
+  <div class="ornament-top">
+    <svg width="120" height="36" viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Left branch -->
+      <path d="M10 28 Q20 18 30 22 Q22 14 35 10" stroke="#B8965A" stroke-width="1" fill="none" opacity="0.7"/>
+      <ellipse cx="26" cy="16" rx="6" ry="4" transform="rotate(-30 26 16)" fill="#2C4A35" opacity="0.25"/>
+      <ellipse cx="34" cy="11" rx="5" ry="3" transform="rotate(-45 34 11)" fill="#2C4A35" opacity="0.2"/>
+      <path d="M15 30 Q18 24 24 26" stroke="#B8965A" stroke-width="0.8" fill="none" opacity="0.5"/>
+      <!-- Center stem -->
+      <line x1="60" y1="36" x2="60" y2="8" stroke="#B8965A" stroke-width="1" opacity="0.6"/>
+      <ellipse cx="60" cy="8" rx="3" ry="5" fill="#2C4A35" opacity="0.3"/>
+      <ellipse cx="52" cy="16" rx="5" ry="3" transform="rotate(20 52 16)" fill="#2C4A35" opacity="0.2"/>
+      <ellipse cx="68" cy="16" rx="5" ry="3" transform="rotate(-20 68 16)" fill="#2C4A35" opacity="0.2"/>
+      <!-- Right branch -->
+      <path d="M110 28 Q100 18 90 22 Q98 14 85 10" stroke="#B8965A" stroke-width="1" fill="none" opacity="0.7"/>
+      <ellipse cx="94" cy="16" rx="6" ry="4" transform="rotate(30 94 16)" fill="#2C4A35" opacity="0.25"/>
+      <ellipse cx="86" cy="11" rx="5" ry="3" transform="rotate(45 86 11)" fill="#2C4A35" opacity="0.2"/>
+      <path d="M105 30 Q102 24 96 26" stroke="#B8965A" stroke-width="0.8" fill="none" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-eyebrow">Haudenosaunee Tradition</div>
+    <div class="header-title">Greetings to the Natural World</div>
+    <div class="header-subtitle">Ohen:ton Karihwatéhkwen &nbsp;·&nbsp; Words Before All Others</div>
+  </div>
+
+  <!-- Placeholder notice -->
+  <div class="placeholder-notice">
+    Design template — placeholder text shown below. Actual Thanksgiving Address text and Onkwehonwe language to be inserted upon receipt of permission from the Onondaga Nation or designated rights holder.
+  </div>
+
+  <!-- Contextual note -->
+  <div style="text-align:center; padding: 0 48px 18px; font-family:'Cormorant Garamond',serif; font-size:13px; font-style:italic; color:#6B6050; line-height:1.75;">
+    Three passages from the complete Thanksgiving Address are presented here. The full Address
+    acknowledges the people, earth, waters, fish, plants, food plants, medicine herbs, animals,
+    trees, birds, four winds, thunderers, sun, moon, stars, enlightened teachers, and the Creator.
+    Many additional gifts may be acknowledged depending on the time, place, and occasion.
+  </div>
+  <div class="column-labels">
+    <div class="col-label">Onkwehonwe</div>
+    <div></div>
+    <div class="col-label right">English</div>
+  </div>
+
+  <!-- Verses -->
+  <div class="verses">
+
+    <!-- Verse 1: The Waters -->
+    <div class="verse">
+      <div class="verse-col">
+        <div class="verse-heading">Ohneka'shón:'a</div>
+        <div class="verse-text">
+          [Onkwehonwe text for The Waters will be placed here upon permission. The structure mirrors the English column to the right, with equal visual weight given to both languages.]
+        </div>
+        <div class="verse-refrain">[Refrain in Onkwehonwe]</div>
+      </div>
+      <div class="verse-divider"></div>
+      <div class="verse-col">
+        <div class="verse-heading">The Waters</div>
+        <div class="verse-text">
+          We give thanks to all the waters of the world for quenching our thirst and providing us with strength. Water is life. We know its power in many forms — waterfalls and rain, mists and streams, rivers and oceans. With one mind, we send greetings and thanks to the spirit of Water.
+        </div>
+        <div class="verse-refrain">Now our minds are one.</div>
+      </div>
+    </div>
+
+    <!-- Verse 2: The Plants -->
+    <div class="verse">
+      <div class="verse-col">
+        <div class="verse-heading">Ohontésha</div>
+        <div class="verse-text">
+          [Onkwehonwe text for The Plants will be placed here upon permission.]
+        </div>
+        <div class="verse-refrain">[Refrain in Onkwehonwe]</div>
+      </div>
+      <div class="verse-divider"></div>
+      <div class="verse-col">
+        <div class="verse-heading">The Plants</div>
+        <div class="verse-text">
+          Now we turn toward the vast fields of Plant life. As far as the eye can see, the Plants grow, working many wonders. They sustain many life forms. With our minds gathered together, we give thanks and look forward to seeing Plant life for many generations to come.
+        </div>
+        <div class="verse-refrain">Now our minds are one.</div>
+      </div>
+    </div>
+
+    <!-- Verse 3: The Four Winds -->
+    <div class="verse">
+      <div class="verse-col">
+        <div class="verse-heading">Karonhià:ke</div>
+        <div class="verse-text">
+          [Onkwehonwe text for The Four Winds will be placed here upon permission.]
+        </div>
+        <div class="verse-refrain">[Refrain in Onkwehonwe]</div>
+      </div>
+      <div class="verse-divider"></div>
+      <div class="verse-col">
+        <div class="verse-heading">The Four Winds</div>
+        <div class="verse-text">
+          We are all thankful to the powers we know as the Four Winds. We hear their voices in the moving air as they refresh us and purify the air we breathe. They help us to bring the change of seasons. From the four directions they come, bringing us messages and giving us strength. With one mind, we send our greetings and thanks to the Four Winds.
+        </div>
+        <div class="verse-refrain">Now our minds are one.</div>
+      </div>
+    </div>
+
+  </div><!-- end verses -->
+
+  <!-- Attribution -->
+  <div class="attribution">
+    <div class="attribution-text">
+      <strong>Haudenosaunee Thanksgiving Address: Greetings to the Natural World</strong><br>
+      English version: John Stokes and Kanawahienton (David Benedict, Turtle Clan/Mohawk)<br>
+      Mohawk version: Rokwaho (Dan Thompson, Wolf Clan/Mohawk)<br>
+      Original inspiration: Tekaronianekon (Jake Swamp, Wolf Clan/Mohawk)<br>
+      Published 1993, courtesy of Six Nations Indian Museum and the Tracking Project.<br>
+      Reproduced with permission. All rights reserved.
+    </div>
+  </div>
+
+  <div class="bottom-bar"></div>
+</div>
+
+</body>
+</html>
